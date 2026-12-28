@@ -10,6 +10,7 @@
 
   #include <mandelbrot/mandelbrot_cfg.h>
   #include <mandelbrot/mandelbrot_generator_perturbative.h>
+  #include <mandelbrot/mandelbrot_generator_perturbative_sa.h>
   #include <mandelbrot/mandelbrot_generator_trivial.h>
 
   #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))

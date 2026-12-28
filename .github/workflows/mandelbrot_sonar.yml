@@ -49,6 +49,7 @@ jobs:
         git submodule update --init libs/range
         git submodule update --init libs/smart_ptr
         git submodule update --init libs/static_assert
+        git submodule update --init libs/stl_interfaces
         git submodule update --init libs/system
         git submodule update --init libs/throw_exception
         git submodule update --init libs/type_traits
