@@ -110,8 +110,8 @@ jobs:
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg | grep f3abc4437d97bba945d589aac3d96d8bbb67a035
           echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png'
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
-          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep 1991efd74deaab5a8f59a68967fa6f098d713e79'
-          sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep 1991efd74deaab5a8f59a68967fa6f098d713e79
+          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep b1d2fa361bb3d5c5c9f39d058ce6a4fe1faa8c8f'
+          sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep b1d2fa361bb3d5c5c9f39d058ce6a4fe1faa8c8f
   gcc-native-cpp_dec_float:
     runs-on: ubuntu-latest
     defaults:
@@ -181,8 +181,8 @@ jobs:
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg | grep f3abc4437d97bba945d589aac3d96d8bbb67a035
           echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png'
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
-          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep 1991efd74deaab5a8f59a68967fa6f098d713e79'
-          sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep 1991efd74deaab5a8f59a68967fa6f098d713e79
+          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep b1d2fa361bb3d5c5c9f39d058ce6a4fe1faa8c8f'
+          sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep b1d2fa361bb3d5c5c9f39d058ce6a4fe1faa8c8f
   gcc-native-gmp_float:
     runs-on: ubuntu-latest
     defaults:
@@ -317,8 +317,8 @@ jobs:
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg | grep 36ec598c3762cca0fa10bb87186c15671fd99916
           echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png'
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
-          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep 024c67b256f4e9045b614607e41f38672ec212d2'
-          sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep 024c67b256f4e9045b614607e41f38672ec212d2
+          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep b79bc630bb3d6ed7f93743687f5e6ef79079dedb'
+          sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep b79bc630bb3d6ed7f93743687f5e6ef79079dedb
   gcc-native-cpp_dec_float-asan:
     runs-on: ubuntu-latest
     defaults:
@@ -621,8 +621,8 @@ jobs:
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg | grep f3abc4437d97bba945d589aac3d96d8bbb67a035
           echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png'
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
-          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep 1991efd74deaab5a8f59a68967fa6f098d713e79'
-          sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep 1991efd74deaab5a8f59a68967fa6f098d713e79
+          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep b1d2fa361bb3d5c5c9f39d058ce6a4fe1faa8c8f'
+          sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep b1d2fa361bb3d5c5c9f39d058ce6a4fe1faa8c8f
   msvc-release-x64-vs2022:
     runs-on: windows-latest
     steps:
@@ -687,5 +687,5 @@ jobs:
           echo "Check SHA1 of PNG"
           echo.
           certutil -hashfile ".\images\tmp\mandelbrot_MANDELBROT_05_SEAHORSES.png"
-          certutil -hashfile ".\images\tmp\mandelbrot_MANDELBROT_05_SEAHORSES.png" SHA1 | findstr "b9c17742f357694d39d325eb9a28d04e0a604027"
+          certutil -hashfile ".\images\tmp\mandelbrot_MANDELBROT_05_SEAHORSES.png" SHA1 | findstr "317340ee5922e1eb4573bc53c48e6a81344f863f"
           echo.
