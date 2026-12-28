@@ -54,6 +54,10 @@
   #include <boost/multiprecision/cpp_double_fp.hpp>
   #endif
 
+  #if defined(MANDELBROT_USE_SPECIFIC_CFG_HEADER)
+  #include <mandelbrot/cfg/mandelbrot_cfg_MANDELBROT_63_SATELITE_REGION_04.h>
+  #else
+
   //#include <mandelbrot/cfg/mandelbrot_cfg_MANDELBROT_01_FULL.h>
   //#include <mandelbrot/cfg/mandelbrot_cfg_MANDELBROT_03_TOP.h>
   //#include <mandelbrot/cfg/mandelbrot_cfg_MANDELBROT_04_SWIRL.h>
@@ -102,5 +106,7 @@
   //#include <mandelbrot/cfg/mandelbrot_cfg_MANDELBROT_90_ELEPHANT_VALLEY_01.h>
   //#include <mandelbrot/cfg/mandelbrot_cfg_MANDELBROT_91_ELEPHANT_VALLEY_02.h>
   //#include <mandelbrot/cfg/mandelbrot_cfg_MANDELBROT_XX_TRY_POINTS.h>
+
+  #endif
 
 #endif // MANDELBROT_MANDELBROT_CFG_H
