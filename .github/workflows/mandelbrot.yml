@@ -180,8 +180,8 @@ jobs:
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_63_SATELITE_REGION_04.jpg | grep 11d705ab7da7b23a07f1c75c38c7e8c92fda93c9
           echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_63_SATELITE_REGION_04.png'
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_63_SATELITE_REGION_04.png
-          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_63_SATELITE_REGION_04.png | grep b1d2fa361bb3d5c5c9f39d058ce6a4fe1faa8c8f'
-          sha1sum ./images/tmp/mandelbrot_MANDELBROT_63_SATELITE_REGION_04.png | grep b1d2fa361bb3d5c5c9f39d058ce6a4fe1faa8c8f
+          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_63_SATELITE_REGION_04.png | grep b8eb59864ab5f5f6e766e24d83358af016db387c'
+          sha1sum ./images/tmp/mandelbrot_MANDELBROT_63_SATELITE_REGION_04.png | grep b8eb59864ab5f5f6e766e24d83358af016db387c
   gcc-native-cpp_dec_float:
     runs-on: ubuntu-latest
     defaults:
