@@ -202,6 +202,75 @@
       return levels;
     }
 
+    static auto find_spiral_child(const deep_point& parent,
+                                  const std::size_t level,
+                                  const std::size_t max_period) -> std::optional<deep_point>
+    {
+      using std::cos;
+      using std::pow;
+      using std::sin;
+
+      constexpr int directions { 16 };
+
+      const small_type reach  { pow(small_type(10), small_type(parent.log10_size * 0.875)) };
+      const small_type two_pi { 8 * atan(small_type(1)) };
+
+      const int first  { static_cast<int>(level % 4U) };
+      const int second { (first + 2) % 4 };
+
+      for(int index { 0 }; index < 8; ++index)
+      {
+        const int turn { ((index < 4) ? first : second) + (4 * (index % 4)) };
+
+        for(const char* stretch : { "0.45", "0.3", "0.7" })
+        {
+          const small_type distance { reach * small_type(stretch) };
+          const small_type angle    { two_pi * turn / directions };
+
+          const detail::finder_complex<point_type> guess
+          {
+            parent.center.re + static_cast<point_type>(distance * cos(angle)),
+            parent.center.im + static_cast<point_type>(distance * sin(angle))
+          };
+
+          const auto child = find_nucleus(guess, distance / 20, max_period);
+
+          if(child && (child->log10_size < parent.log10_size - 2.0)) { return child; }
+        }
+      }
+
+      return std::nullopt;
+    }
+
+    template<typename ObserverType>
+    static auto descend_spirals(const double target_depth,
+                                ObserverType observer,
+                                const std::size_t max_period = 400000U) -> std::vector<deep_point>
+    {
+      const detail::finder_complex<point_type> seahorse_valley
+      {
+        point_type("-0.7453983606667815"),
+        point_type("0.1125046349959942")
+      };
+
+      std::vector<deep_point> levels;
+
+      auto current = find_nucleus(seahorse_valley, small_type("1.76e-12"), max_period);
+
+      while(current)
+      {
+        levels.push_back(*current);
+
+        observer(levels.size(), levels.back());
+
+        if(-levels.back().log10_size >= target_depth) { break; }
+
+        current = find_spiral_child(levels.back(), levels.size(), max_period);
+      }
+
+      return levels;
+    }
+
   private:
     static auto log10_abs(const small_type& x) -> double
     {
