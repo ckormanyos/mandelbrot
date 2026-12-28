@@ -123,6 +123,9 @@
     <ClInclude Include="mandelbrot\mandelbrot_generator_perturbative.h">
       <Filter>Source Files\mandelbrot</Filter>
     </ClInclude>
+    <ClInclude Include="mandelbrot\mandelbrot_generator_perturbative_sa.h">
+      <Filter>Source Files\mandelbrot</Filter>
+    </ClInclude>
     <ClInclude Include="mandelbrot\mandelbrot_generator_trivial.h">
       <Filter>Source Files\mandelbrot</Filter>
     </ClInclude>

@@ -157,6 +157,7 @@
     <ClInclude Include="mandelbrot\mandelbrot_config_base.h" />
     <ClInclude Include="mandelbrot\mandelbrot_generator.h" />
     <ClInclude Include="mandelbrot\mandelbrot_generator_perturbative.h" />
+    <ClInclude Include="mandelbrot\mandelbrot_generator_perturbative_sa.h" />
     <ClInclude Include="mandelbrot\mandelbrot_generator_trivial.h" />
     <ClInclude Include="mandelbrot\mandelbrot_text_output.h" />
   </ItemGroup>
