@@ -330,10 +330,10 @@
       detail::complex_exp c;
     };
 
-    perturbative_sa_options  my_options  { };
-    std::size_t              my_skip     { 0U };
-    std::atomic<std::size_t> my_rejected { 0U };
-    std::atomic<std::size_t> my_periodic { 0U };
+    perturbative_sa_options  my_options  { }; // NOLINT(readability-identifier-naming)
+    std::size_t              my_skip     { 0U }; // NOLINT(readability-identifier-naming)
+    std::atomic<std::size_t> my_rejected { 0U }; // NOLINT(readability-identifier-naming)
+    std::atomic<std::size_t> my_periodic { 0U }; // NOLINT(readability-identifier-naming)
 
     static constexpr auto deep_zoom_exponent() noexcept -> std::int64_t { return INT64_C(-500); }
 
