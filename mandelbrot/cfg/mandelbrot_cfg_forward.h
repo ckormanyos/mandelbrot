@@ -52,6 +52,9 @@
   template<typename CoordPntNumericType, typename IterateNumericType>
   class mandelbrot_generator_perturbative;
 
+  template<typename CoordPntNumericType, typename IterateNumericType>
+  class mandelbrot_generator_perturbative_sa;
+
   #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   } // namespace ckormanyos::mandelbrot
   #else
