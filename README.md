@@ -347,11 +347,78 @@ Further details of the perturbative calculation are briefly described in the fol
 
 ### Perturbation with Series Approximation
 
-TODO
+The backend `mandelbrot_generator_perturbative_sa` adds two things to the algorithm above,
+for deep zooms in which every pixel offset $d$ is smaller than $2^{-500}$.
+It is selected by setting `my_mandelbrot_generator_type` in a configuration header.
+
+**Series approximation.** While $e_{k}$ is small, it is close to a cubic polynomial in $d$
+
+$$
+e_{k} \approx A_{k} d + B_{k} d^{2} + C_{k} d^{3}{\mbox{.}}
+$$
+
+Inserting this into $e_{k+1} = e_{k}^{2} + 2 z_{k} e_{k} + d$ and comparing powers of $d$ gives
+
+$$
+A_{k+1} = 2 z_{k} A_{k} + 1{\mbox{,}}~~~
+B_{k+1} = 2 z_{k} B_{k} + A_{k}^{2}{\mbox{,}}~~~
+C_{k+1} = 2 z_{k} C_{k} + 2 A_{k} B_{k}{\mbox{,}}
+$$
+
+starting from $A_{0} = B_{0} = C_{0} = 0$.
+The coefficients depend only on the reference orbit, so they are computed once for the whole image.
+The series is followed as long as the cubic term stays much smaller than the linear one,
+
+$$
+|C_{k}|~d_{max}^{2} < 2^{-18}~|A_{k}|{\mbox{,}}
+$$
+
+where $d_{max}$ is the largest pixel offset (the program compares binary exponents).
+Each pixel then starts from the last accepted $k$ instead of from zero.
+This is a practical test, not a proven error bound.
+
+**Extended exponent.** Offsets this small underflow `double`, so the remaining iterations use
+a `double` mantissa with a separate 64-bit exponent.
+
+At a magnification near $4.4 \times 10^{-311}$ with 60000 iterations and $64 \times 64$ pixels,
+57190 iterations are skipped and the iteration counts are equal to those of
+`mandelbrot_generator_perturbative` in all 4096 pixels
+(measurements in [PR-207](https://github.com/ckormanyos/mandelbrot/pull/207)).
+
+See also [Deep Zoom Theory: Series Approximation](https://mathr.co.uk/blog/2021-05-14_deep_zoom_theory_and_practice.html#a2021-05-14_deep_zoom_theory_and_practice_series_approximation).
 
 ### Finding Very Deep Points with Spiral and Minibrot Presets
 
-TODO
+The header `mandelbrot_deep_point_finder.h` computes centers of very small minibrots,
+and the program `examples/find_deep_point.cpp` writes them as configuration headers.
+It needs C++17 and Boost.Multiprecision.
+
+A _nucleus_ of period $p$ is a point $c$ at which the orbit $z_{0} = 0$, $z_{k+1} = z_{k}^{2} + c$
+returns to zero, $z_{p}(c) = 0$. There is a minibrot around it. It is found in three steps.
+
+  - Period: with the derivative $z^{\prime}_{k+1} = 2 z_{k} z^{\prime}_{k} + 1$, the period of the lowest-period nucleus near a guess is taken as the first $n$ with $|z_{n}| < r~|z^{\prime}_{n}|$, where $r$ is the search radius. See [Newton's method for periodic points](https://mathr.co.uk/blog/2018-11-17_newtons_method_for_periodic_points.html).
+  - Center: Newton's method, $c \rightarrow c - z_{p}(c) / z^{\prime}_{p}(c)$, with the number of digits doubling as the step shrinks.
+  - Size: with $\lambda_{n} = \prod_{k=1}^{n} 2 z_{k}$ and $\beta = 1 + \sum_{n=1}^{p-1} 1 / \lambda_{n}$, the minibrot has the approximate size $s = 1 / (\beta~\lambda_{p-1}^{2})$. See [Deriving the size estimate](https://mathr.co.uk/blog/2016-12-24_deriving_the_size_estimate.html).
+
+The search then repeats close to the minibrot just found, which gives a much smaller one.
+The program has four views.
+
+| View | Search | Half-width of the image | Default depth |
+| :--- | :--- | :---: | :---: |
+| `spirals` | from the seahorse valley, at distance about $\lvert s\rvert^{0.875}$ | $\lvert s\rvert^{0.875}$ | $10^{-40}$ |
+| `tentacles` | from $c = i$ | $\lvert s\rvert^{0.75}$ | $10^{-100}$ |
+| `halfway` | from $c = i$ | $\lvert s\rvert^{0.5}$ | $10^{-100}$ |
+| `minibrot` | from $c = i$ | $2~\lvert s\rvert$ | $10^{-100}$ |
+
+The arguments are the depth, the output file and the view.
+
+```
+g++ -std=c++17 -O3 -I. -I<path-to-boost> examples/find_deep_point.cpp -o find_deep_point
+./find_deep_point 40 mandelbrot_cfg_MANDELBROT_XX_DEEP_POINT.h spirals
+```
+
+This example finds nuclei of periods 101, 336 and 1068, and writes a header
+with 113 decimal digits and 10680 iterations.
 
 ## Testing and Continuous Integration
 

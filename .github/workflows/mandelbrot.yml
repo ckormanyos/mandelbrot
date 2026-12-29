@@ -103,6 +103,7 @@ jobs:
           ls -la ./test_mandelbrot.exe
           mkdir -p images/tmp
           ./test_mandelbrot.exe
+          ./test_deep_point_finder.exe
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg
           echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg'
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg
@@ -243,6 +244,7 @@ jobs:
           ls -la ./test_mandelbrot.exe
           mkdir -p images/tmp
           ./test_mandelbrot.exe
+          ./test_deep_point_finder.exe
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
           echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg'
@@ -316,6 +318,7 @@ jobs:
           ls -la ./test_mandelbrot.exe
           mkdir -p images/tmp
           ./test_mandelbrot.exe
+          ./test_deep_point_finder.exe
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
   gcc-native-cpp_double_double:
@@ -379,6 +382,7 @@ jobs:
           ls -la ./test_mandelbrot.exe
           mkdir -p images/tmp
           ./test_mandelbrot.exe
+          ./test_deep_point_finder.exe
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
           echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg'
@@ -464,6 +468,8 @@ jobs:
           ${{ matrix.compiler }} -x none -fsanitize=address -fsanitize=leak -finline-functions -march=native -mtune=native -O3 test_mandelbrot.o ./png/libpng/libpng-1.6.44.git-2024/obj/libpng16.a ./png/zlib/zlib-1.3.1.1-2024/obj/libz.a ./jpeg/jpeg-6b-2022/obj/libjpeg-6b.a -lpthread -o test_mandelbrot.exe
           ls -la ./test_mandelbrot.exe
           ./test_mandelbrot.exe
+          ${{ matrix.compiler }} -x c++ -fsanitize=address -fsanitize=leak -O3 -Wall -Wextra -std=c++20 -I. -I../boost-root test/test_deep_point_finder.cpp -o test_deep_point_finder.exe
+          ./test_deep_point_finder.exe
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
   gcc-native-cpp_dec_float-ubsan:
@@ -541,6 +547,8 @@ jobs:
           ${{ matrix.compiler }} -x none -fsanitize=undefined -fsanitize=shift -fsanitize=shift-exponent -fsanitize=shift-base -fsanitize=integer-divide-by-zero -fsanitize=unreachable -fsanitize=vla-bound -fsanitize=null -fsanitize=return -fsanitize=signed-integer-overflow -fsanitize=bounds -fsanitize=alignment -fsanitize=object-size -fsanitize=float-divide-by-zero -fsanitize=float-cast-overflow -fsanitize=nonnull-attribute -fsanitize=returns-nonnull-attribute -fsanitize=bool -fsanitize=enum -fsanitize=vptr -finline-functions -finline-functions -march=native -mtune=native -O3 test_mandelbrot.o ./png/libpng/libpng-1.6.44.git-2024/obj/libpng16.a ./png/zlib/zlib-1.3.1.1-2024/obj/libz.a ./jpeg/jpeg-6b-2022/obj/libjpeg-6b.a -lpthread -o test_mandelbrot.exe
           ls -la ./test_mandelbrot.exe
           ./test_mandelbrot.exe
+          ${{ matrix.compiler }} -x c++ -fsanitize=undefined -O3 -Wall -Wextra -std=c++20 -I. -I../boost-root test/test_deep_point_finder.cpp -o test_deep_point_finder.exe
+          ./test_deep_point_finder.exe
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
   gcc-native-cpp_dec_float-tsan:
@@ -617,6 +625,8 @@ jobs:
           echo '${{ matrix.compiler }} -x none -fsanitize=thread -finline-functions -march=native -mtune=native -fprofile-arcs -ftest-coverage -O3 test_mandelbrot.o ./png/libpng/libpng-1.6.44.git-2024/obj/libpng16.a ./png/zlib/zlib-1.3.1.1-2024/obj/libz.a ./jpeg/jpeg-6b-2022/obj/libjpeg-6b.a -lpthread -o test_mandelbrot.exe'
           ${{ matrix.compiler }} -x none -fsanitize=thread -finline-functions -march=native -mtune=native -fprofile-arcs -ftest-coverage -O3 test_mandelbrot.o ./png/libpng/libpng-1.6.44.git-2024/obj/libpng16.a ./png/zlib/zlib-1.3.1.1-2024/obj/libz.a ./jpeg/jpeg-6b-2022/obj/libjpeg-6b.a -lpthread -o test_mandelbrot.exe
           ./test_mandelbrot.exe
+          ${{ matrix.compiler }} -x c++ -fsanitize=thread -O3 -Wall -Wextra -std=c++20 -I. -I../boost-root test/test_deep_point_finder.cpp -o test_deep_point_finder.exe
+          ./test_deep_point_finder.exe
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
   macos-native-cpp_dec_float:
@@ -683,6 +693,7 @@ jobs:
           ls -la ./test_mandelbrot.exe
           mkdir -p images/tmp
           ./test_mandelbrot.exe
+          ./test_deep_point_finder.exe
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
           echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg'
@@ -743,6 +754,8 @@ jobs:
         run: |
           set INCLUDE=%cd%;%cd%\png\zlib\zlib-1.3.1.1-2024;%cd%\png\libpng\libpng-1.6.44.git-2024;%cd%\jpeg\jpeg-6b-2022;%cd%\..\boost-root;%INCLUDE%
           MSBuild -m mandelbrot_vs2022.sln -p:useenv=true -p:Configuration=Release -p:Platform=x64 /t:Rebuild
+          cl /nologo /std:c++17 /EHsc /O2 /bigobj test\test_deep_point_finder.cpp /Fe:test_deep_point_finder.exe
+          .\test_deep_point_finder.exe
           dir %cd%\x64\Release\mandelbrot_vs2022.exe
           copy /Y %cd%\x64\Release\mandelbrot_vs2022.exe .
           dir .\mandelbrot_vs2022.exe

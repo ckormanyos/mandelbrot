@@ -109,11 +109,23 @@ ls -la ./test_mandelbrot.exe
 res_maketest=$?
 echo
 
-result_total=$((res_makelibs+res_maketest))
+FINDER_STD=${MY_STD}
+if [[ "${FINDER_STD}" == "c++14" ]]; then
+    FINDER_STD=c++17
+fi
+
+echo 'compile and link test/test_deep_point_finder.cpp to test_deep_point_finder.exe'
+${MY_GCC} -x c++ -march=native -mtune=native -O3 -Wall -Wextra -std=${FINDER_STD} ${MY_DEF} -I. ${MY_INC} test/test_deep_point_finder.cpp -o test_deep_point_finder.exe
+ls -la ./test_deep_point_finder.exe
+res_makefinder=$?
+echo
+
+result_total=$((res_makelibs+res_maketest+res_makefinder))
 
 
 echo "res_makelibs : "  "${res_makelibs}"
 echo "res_maketest : "  "${res_maketest}"
+echo "res_makefinder : "  "${res_makefinder}"
 echo "result_total : "  "${result_total}"
 echo
 
