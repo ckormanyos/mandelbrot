@@ -263,13 +263,20 @@
           {
             ++unordered_parallel_row_count;
 
+            const float percent = (100.0F * static_cast<float>(unordered_parallel_row_count))
+                                  / static_cast<float>(y_coord.size());
+
             std::stringstream strm { };
 
             strm << "Calculating Mandelbrot image at row "
                  << unordered_parallel_row_count
                  << " of "
                  << y_coord.size()
-                 << ". Have patience.\r";
+                 << ". Total processed so far: "
+                 << std::fixed
+                 << std::setprecision(1)
+                 << percent
+                 << "%. Have patience.\r";
 
             static_cast<void>(my_text_output.write(strm.str()));
           }

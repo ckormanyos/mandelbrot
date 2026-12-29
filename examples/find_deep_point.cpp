@@ -5,6 +5,16 @@
 // or copy at http://www.boost.org/LICENSE_1_0.txt)
 //
 
+// cd /mnt/c/Users/ckorm/Documents/Ks/PC_Software/NumericalPrograms/mandelbrot
+// g++ -std=c++20 -O3 -I. -I/mnt/c/boost/boost_1_90_0 examples/find_deep_point.cpp -o find_deep_point
+// ./find_deep_point 180 mandelbrot_cfg_MANDELBROT_XX_DEEP_POINT.h spirals
+// level 1: period 101, size 1e-12.4, 54 digits, 0.1 s
+// level 2: period 336, size 1e-23.0, 75 digits, 0.2 s
+// level 3: period 1068, size 1e-41.9, 113 digits, 0.5 s
+// level 4: period 3260, size 1e-75.1, 180 digits, 0.9 s
+// level 5: period 9847, size 1e-132.6, 295 digits, 4.4 s
+// level 6: period 29585, size 1e-234.4, 498 digits, 10.9 s
+
 #include <mandelbrot/mandelbrot_deep_point_finder.h>
 
 #include <chrono>

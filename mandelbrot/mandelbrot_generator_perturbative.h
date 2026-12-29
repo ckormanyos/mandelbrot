@@ -177,17 +177,6 @@
             const float percent = (100.0F * static_cast<float>(unordered_parallel_row_count))
                                   / static_cast<float>(y_coord.size());
 
-            #if (defined(__cpp_lib_format) && (__cpp_lib_format >= 201907L))
-            const std::string str_calc =
-              std::format
-              (
-                "Calculating Mandelbrot image at row {} of {}. "
-                "Total processed so far: {:.1f}%. Have patience.\r",
-                unordered_parallel_row_count,
-                y_coord.size(),
-                percent
-              );
-            #else
             std::stringstream strm { };
 
             strm << "Calculating Mandelbrot image at row "
@@ -201,7 +190,6 @@
                  << "%. Have patience.\r";
 
             const std::string str_calc { strm.str() };
-            #endif
 
             static_cast<void>(my_text_output.write(str_calc));
           }
