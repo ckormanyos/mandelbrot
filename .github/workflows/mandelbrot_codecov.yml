@@ -108,8 +108,8 @@ jobs:
           echo "run gcov/lcov"
           echo
           gcov --object-directory . --demangled-names ./test_mandelbrot.cpp
-          lcov -c --directory . --output-file ${{ runner.workspace }}/mandelbrot/.gcov/make/coverage_unfiltered.info
-          lcov --ignore-errors unused --remove ${{ runner.workspace }}/mandelbrot/.gcov/make/coverage_unfiltered.info '/usr/*' '*boost/*' --output-file ${{ runner.workspace }}/mandelbrot/.gcov/make/coverage.info
+          lcov --ignore-errors unused,inconsistent,inconsistent -c --directory . --output-file ${{ runner.workspace }}/mandelbrot/.gcov/make/coverage_unfiltered.info
+          lcov --ignore-errors unused,inconsistent,inconsistent --remove ${{ runner.workspace }}/mandelbrot/.gcov/make/coverage_unfiltered.info '/usr/*' '*boost/*' --output-file ${{ runner.workspace }}/mandelbrot/.gcov/make/coverage.info
           ls -la ${{ runner.workspace }}/mandelbrot/.gcov/make/coverage.info
       - name: upload-codecov
         uses: codecov/codecov-action@v7
