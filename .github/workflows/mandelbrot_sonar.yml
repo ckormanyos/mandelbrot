@@ -1,5 +1,5 @@
 ﻿# ------------------------------------------------------------------------------
-#  Copyright Christopher Kormanyos 2022 - 2025.
+#  Copyright Christopher Kormanyos 2022 - 2026.
 #  Distributed under the Boost Software License,
 #  Version 1.0. (See accompanying file LICENSE_1_0.txt
 #  or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -16,7 +16,7 @@ jobs:
   sonar-gcc-native:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         fetch-depth: 0
     - name: clone-submods-bootstrap-headers-boost-develop
@@ -49,6 +49,7 @@ jobs:
         git submodule update --init libs/range
         git submodule update --init libs/smart_ptr
         git submodule update --init libs/static_assert
+        git submodule update --init libs/stl_interfaces
         git submodule update --init libs/system
         git submodule update --init libs/throw_exception
         git submodule update --init libs/type_traits
@@ -74,12 +75,12 @@ jobs:
         cd ../..
         mkdir -p images/tmp
     - name: Install Build Wrapper
-      uses: SonarSource/sonarqube-scan-action/install-build-wrapper@v6.0.0
+      uses: SonarSource/sonarqube-scan-action/install-build-wrapper@v8.2.1
     - name: Run Build Wrapper
       run: |
         build-wrapper-linux-x86-64 --out-dir ${{ runner.workspace }}/build_wrapper_output_directory g++ -x c++ -c -finline-functions -march=native -mtune=native -O3 -Wall -Wextra -Wmissing-include-dirs -std=c++20 -I. -Ipng/zlib/zlib-1.3.1.1-2024 -Ipng/libpng/libpng-1.6.44.git-2024 -Ijpeg/jpeg-6b-2022 -I../boost-root -pthread test/test_mandelbrot.cpp -o test_mandelbrot.o && g++ -x none test_mandelbrot.o ./png/libpng/libpng-1.6.44.git-2024/obj/libpng16.a ./png/zlib/zlib-1.3.1.1-2024/obj/libz.a ./jpeg/jpeg-6b-2022/obj/libjpeg-6b.a -lpthread -o test_mandelbrot.exe
     - name: SonarQube Scan
-      uses: SonarSource/sonarqube-scan-action@v6.0.0
+      uses: SonarSource/sonarqube-scan-action@v8.2.1
       env:
         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       with:
@@ -88,4 +89,3 @@ jobs:
           -Dsonar.organization=ckormanyos
           -Dsonar.projectName=mandelbrot
           -Dsonar.projectKey=ckormanyos_mandelbrot
-

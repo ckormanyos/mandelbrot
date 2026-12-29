@@ -1,5 +1,5 @@
 ﻿///////////////////////////////////////////////////////////////////////////////
-//      Copyright Christopher Kormanyos 2022 - 2025.
+//      Copyright Christopher Kormanyos 2022 - 2026.
 // Distributed under the Boost Software License, Version 1.0.
 //    (See accompanying file LICENSE_1_0.txt or copy at
 //          http://www.boost.org/LICENSE_1_0.txt)
@@ -10,6 +10,7 @@
 
   #include <mandelbrot/mandelbrot_cfg.h>
   #include <mandelbrot/mandelbrot_generator_perturbative.h>
+  #include <mandelbrot/mandelbrot_generator_perturbative_sa.h>
   #include <mandelbrot/mandelbrot_generator_trivial.h>
 
   #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))

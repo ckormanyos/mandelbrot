@@ -1,5 +1,5 @@
 ﻿# ------------------------------------------------------------------------------
-#  Copyright Christopher Kormanyos 2022 - 2025.
+#  Copyright Christopher Kormanyos 2022 - 2026.
 #  Distributed under the Boost Software License,
 #  Version 1.0. (See accompanying file LICENSE_1_0.txt
 #  or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     container: ${{matrix.container}}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: install Boost
         run: |
           apt-get update --quiet
@@ -53,7 +53,7 @@ jobs:
         compiler: [ g++, clang++ ]
         standard: [ c++14, c++20 ]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: '0'
       - name: clone-submods-bootstrap-headers-boost-develop
@@ -86,6 +86,7 @@ jobs:
           git submodule update --init libs/range
           git submodule update --init libs/smart_ptr
           git submodule update --init libs/static_assert
+          git submodule update --init libs/stl_interfaces
           git submodule update --init libs/system
           git submodule update --init libs/throw_exception
           git submodule update --init libs/type_traits
@@ -102,6 +103,7 @@ jobs:
           ls -la ./test_mandelbrot.exe
           mkdir -p images/tmp
           ./test_mandelbrot.exe
+          ./test_deep_point_finder.exe
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg
           echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg'
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg
@@ -109,9 +111,9 @@ jobs:
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg | grep f3abc4437d97bba945d589aac3d96d8bbb67a035
           echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png'
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
-          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep 1991efd74deaab5a8f59a68967fa6f098d713e79'
-          sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep 1991efd74deaab5a8f59a68967fa6f098d713e79
-  gcc-native-cpp_dec_float:
+          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep b1d2fa361bb3d5c5c9f39d058ce6a4fe1faa8c8f'
+          sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep b1d2fa361bb3d5c5c9f39d058ce6a4fe1faa8c8f
+  gcc-native-specific-header:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -119,10 +121,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        compiler: [ g++ ]
+        compiler: [ g++, clang++ ]
         standard: [ c++14, c++20 ]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: '0'
       - name: clone-submods-bootstrap-headers-boost-develop
@@ -155,6 +157,77 @@ jobs:
           git submodule update --init libs/range
           git submodule update --init libs/smart_ptr
           git submodule update --init libs/static_assert
+          git submodule update --init libs/stl_interfaces
+          git submodule update --init libs/system
+          git submodule update --init libs/throw_exception
+          git submodule update --init libs/type_traits
+          git submodule update --init libs/utility
+          git submodule update --init libs/variant2
+          ./bootstrap.sh
+          ./b2 headers
+      - name: gcc-native-specific-header
+        run: |
+          echo "query GCC version"
+          ${{ matrix.compiler }} -v
+          echo "build the test program"
+          ./build_all_specific_header.sh --boost=../boost-root --my_cc=${{ matrix.compiler }} --stdcc=${{ matrix.standard }}
+          ls -la ./test_mandelbrot.exe
+          mkdir -p images/tmp
+          ./test_mandelbrot.exe
+          ls -la ./images/tmp/mandelbrot_MANDELBROT_63_SATELITE_REGION_04.jpg
+          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_63_SATELITE_REGION_04.jpg'
+          sha1sum ./images/tmp/mandelbrot_MANDELBROT_63_SATELITE_REGION_04.jpg
+          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_63_SATELITE_REGION_04.jpg | grep 11d705ab7da7b23a07f1c75c38c7e8c92fda93c9'
+          sha1sum ./images/tmp/mandelbrot_MANDELBROT_63_SATELITE_REGION_04.jpg | grep 11d705ab7da7b23a07f1c75c38c7e8c92fda93c9
+          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_63_SATELITE_REGION_04.png'
+          sha1sum ./images/tmp/mandelbrot_MANDELBROT_63_SATELITE_REGION_04.png
+          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_63_SATELITE_REGION_04.png | grep b8eb59864ab5f5f6e766e24d83358af016db387c'
+          sha1sum ./images/tmp/mandelbrot_MANDELBROT_63_SATELITE_REGION_04.png | grep b8eb59864ab5f5f6e766e24d83358af016db387c
+  gcc-native-cpp_dec_float:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [ g++ ]
+        standard: [ c++14, c++20 ]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: '0'
+      - name: clone-submods-bootstrap-headers-boost-develop
+        run: |
+          git clone -b develop --depth 1 https://github.com/boostorg/boost.git ../boost-root
+          cd ../boost-root
+          git submodule update --init tools
+          git submodule update --init libs/array
+          git submodule update --init libs/assert
+          git submodule update --init libs/concept_check
+          git submodule update --init libs/config
+          git submodule update --init libs/container
+          git submodule update --init libs/container_hash
+          git submodule update --init libs/core
+          git submodule update --init libs/describe
+          git submodule update --init libs/detail
+          git submodule update --init libs/filesystem
+          git submodule update --init libs/functional
+          git submodule update --init libs/gil
+          git submodule update --init libs/integer
+          git submodule update --init libs/io
+          git submodule update --init libs/iterator
+          git submodule update --init libs/lexical_cast
+          git submodule update --init libs/move
+          git submodule update --init libs/mp11
+          git submodule update --init libs/mpl
+          git submodule update --init libs/multiprecision
+          git submodule update --init libs/numeric/conversion
+          git submodule update --init libs/preprocessor
+          git submodule update --init libs/range
+          git submodule update --init libs/smart_ptr
+          git submodule update --init libs/static_assert
+          git submodule update --init libs/stl_interfaces
           git submodule update --init libs/system
           git submodule update --init libs/throw_exception
           git submodule update --init libs/type_traits
@@ -171,6 +244,7 @@ jobs:
           ls -la ./test_mandelbrot.exe
           mkdir -p images/tmp
           ./test_mandelbrot.exe
+          ./test_deep_point_finder.exe
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
           echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg'
@@ -179,8 +253,8 @@ jobs:
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg | grep f3abc4437d97bba945d589aac3d96d8bbb67a035
           echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png'
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
-          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep 1991efd74deaab5a8f59a68967fa6f098d713e79'
-          sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep 1991efd74deaab5a8f59a68967fa6f098d713e79
+          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep b1d2fa361bb3d5c5c9f39d058ce6a4fe1faa8c8f'
+          sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep b1d2fa361bb3d5c5c9f39d058ce6a4fe1faa8c8f
   gcc-native-gmp_float:
     runs-on: ubuntu-latest
     defaults:
@@ -192,7 +266,7 @@ jobs:
         compiler: [ g++, clang++ ]
         standard: [ c++14, c++20 ]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: '0'
       - name: clone-submods-bootstrap-headers-boost-develop
@@ -225,6 +299,7 @@ jobs:
           git submodule update --init libs/range
           git submodule update --init libs/smart_ptr
           git submodule update --init libs/static_assert
+          git submodule update --init libs/stl_interfaces
           git submodule update --init libs/system
           git submodule update --init libs/throw_exception
           git submodule update --init libs/type_traits
@@ -243,6 +318,7 @@ jobs:
           ls -la ./test_mandelbrot.exe
           mkdir -p images/tmp
           ./test_mandelbrot.exe
+          ./test_deep_point_finder.exe
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
   gcc-native-cpp_double_double:
@@ -256,7 +332,7 @@ jobs:
         compiler: [ g++ ]
         standard: [ c++14, c++20 ]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: '0'
       - name: clone-submods-bootstrap-headers-boost-develop
@@ -289,6 +365,7 @@ jobs:
           git submodule update --init libs/range
           git submodule update --init libs/smart_ptr
           git submodule update --init libs/static_assert
+          git submodule update --init libs/stl_interfaces
           git submodule update --init libs/system
           git submodule update --init libs/throw_exception
           git submodule update --init libs/type_traits
@@ -305,6 +382,7 @@ jobs:
           ls -la ./test_mandelbrot.exe
           mkdir -p images/tmp
           ./test_mandelbrot.exe
+          ./test_deep_point_finder.exe
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
           echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg'
@@ -313,8 +391,8 @@ jobs:
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg | grep 36ec598c3762cca0fa10bb87186c15671fd99916
           echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png'
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
-          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep 024c67b256f4e9045b614607e41f38672ec212d2'
-          sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep 024c67b256f4e9045b614607e41f38672ec212d2
+          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep b79bc630bb3d6ed7f93743687f5e6ef79079dedb'
+          sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep b79bc630bb3d6ed7f93743687f5e6ef79079dedb
   gcc-native-cpp_dec_float-asan:
     runs-on: ubuntu-latest
     defaults:
@@ -326,7 +404,7 @@ jobs:
         compiler: [ g++ ]
         standard: [ c++20 ]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: '0'
       - name: clone-submods-bootstrap-headers-boost-develop
@@ -359,6 +437,7 @@ jobs:
           git submodule update --init libs/range
           git submodule update --init libs/smart_ptr
           git submodule update --init libs/static_assert
+          git submodule update --init libs/stl_interfaces
           git submodule update --init libs/system
           git submodule update --init libs/throw_exception
           git submodule update --init libs/type_traits
@@ -389,6 +468,8 @@ jobs:
           ${{ matrix.compiler }} -x none -fsanitize=address -fsanitize=leak -finline-functions -march=native -mtune=native -O3 test_mandelbrot.o ./png/libpng/libpng-1.6.44.git-2024/obj/libpng16.a ./png/zlib/zlib-1.3.1.1-2024/obj/libz.a ./jpeg/jpeg-6b-2022/obj/libjpeg-6b.a -lpthread -o test_mandelbrot.exe
           ls -la ./test_mandelbrot.exe
           ./test_mandelbrot.exe
+          ${{ matrix.compiler }} -x c++ -fsanitize=address -fsanitize=leak -O3 -Wall -Wextra -std=c++20 -I. -I../boost-root test/test_deep_point_finder.cpp -o test_deep_point_finder.exe
+          ./test_deep_point_finder.exe
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
   gcc-native-cpp_dec_float-ubsan:
@@ -402,7 +483,7 @@ jobs:
         compiler: [ g++ ]
         standard: [ c++20 ]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: '0'
       - name: clone-submods-bootstrap-headers-boost-develop
@@ -435,6 +516,7 @@ jobs:
           git submodule update --init libs/range
           git submodule update --init libs/smart_ptr
           git submodule update --init libs/static_assert
+          git submodule update --init libs/stl_interfaces
           git submodule update --init libs/system
           git submodule update --init libs/throw_exception
           git submodule update --init libs/type_traits
@@ -465,6 +547,8 @@ jobs:
           ${{ matrix.compiler }} -x none -fsanitize=undefined -fsanitize=shift -fsanitize=shift-exponent -fsanitize=shift-base -fsanitize=integer-divide-by-zero -fsanitize=unreachable -fsanitize=vla-bound -fsanitize=null -fsanitize=return -fsanitize=signed-integer-overflow -fsanitize=bounds -fsanitize=alignment -fsanitize=object-size -fsanitize=float-divide-by-zero -fsanitize=float-cast-overflow -fsanitize=nonnull-attribute -fsanitize=returns-nonnull-attribute -fsanitize=bool -fsanitize=enum -fsanitize=vptr -finline-functions -finline-functions -march=native -mtune=native -O3 test_mandelbrot.o ./png/libpng/libpng-1.6.44.git-2024/obj/libpng16.a ./png/zlib/zlib-1.3.1.1-2024/obj/libz.a ./jpeg/jpeg-6b-2022/obj/libjpeg-6b.a -lpthread -o test_mandelbrot.exe
           ls -la ./test_mandelbrot.exe
           ./test_mandelbrot.exe
+          ${{ matrix.compiler }} -x c++ -fsanitize=undefined -O3 -Wall -Wextra -std=c++20 -I. -I../boost-root test/test_deep_point_finder.cpp -o test_deep_point_finder.exe
+          ./test_deep_point_finder.exe
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
   gcc-native-cpp_dec_float-tsan:
@@ -478,7 +562,7 @@ jobs:
         compiler: [ g++ ]
         standard: [ c++20 ]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: '0'
       - name: clone-submods-bootstrap-headers-boost-develop
@@ -511,6 +595,7 @@ jobs:
           git submodule update --init libs/range
           git submodule update --init libs/smart_ptr
           git submodule update --init libs/static_assert
+          git submodule update --init libs/stl_interfaces
           git submodule update --init libs/system
           git submodule update --init libs/throw_exception
           git submodule update --init libs/type_traits
@@ -540,6 +625,8 @@ jobs:
           echo '${{ matrix.compiler }} -x none -fsanitize=thread -finline-functions -march=native -mtune=native -fprofile-arcs -ftest-coverage -O3 test_mandelbrot.o ./png/libpng/libpng-1.6.44.git-2024/obj/libpng16.a ./png/zlib/zlib-1.3.1.1-2024/obj/libz.a ./jpeg/jpeg-6b-2022/obj/libjpeg-6b.a -lpthread -o test_mandelbrot.exe'
           ${{ matrix.compiler }} -x none -fsanitize=thread -finline-functions -march=native -mtune=native -fprofile-arcs -ftest-coverage -O3 test_mandelbrot.o ./png/libpng/libpng-1.6.44.git-2024/obj/libpng16.a ./png/zlib/zlib-1.3.1.1-2024/obj/libz.a ./jpeg/jpeg-6b-2022/obj/libjpeg-6b.a -lpthread -o test_mandelbrot.exe
           ./test_mandelbrot.exe
+          ${{ matrix.compiler }} -x c++ -fsanitize=thread -O3 -Wall -Wextra -std=c++20 -I. -I../boost-root test/test_deep_point_finder.cpp -o test_deep_point_finder.exe
+          ./test_deep_point_finder.exe
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
   macos-native-cpp_dec_float:
@@ -553,7 +640,7 @@ jobs:
         compiler: [ g++ ]
         standard: [ c++14, c++20 ]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: '0'
       - name: clone-submods-bootstrap-headers-boost-develop
@@ -586,6 +673,7 @@ jobs:
           git submodule update --init libs/range
           git submodule update --init libs/smart_ptr
           git submodule update --init libs/static_assert
+          git submodule update --init libs/stl_interfaces
           git submodule update --init libs/system
           git submodule update --init libs/throw_exception
           git submodule update --init libs/type_traits
@@ -605,6 +693,7 @@ jobs:
           ls -la ./test_mandelbrot.exe
           mkdir -p images/tmp
           ./test_mandelbrot.exe
+          ./test_deep_point_finder.exe
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
           echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg'
@@ -613,12 +702,12 @@ jobs:
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg | grep f3abc4437d97bba945d589aac3d96d8bbb67a035
           echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png'
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png
-          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep 1991efd74deaab5a8f59a68967fa6f098d713e79'
-          sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep 1991efd74deaab5a8f59a68967fa6f098d713e79
+          echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep b1d2fa361bb3d5c5c9f39d058ce6a4fe1faa8c8f'
+          sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.png | grep b1d2fa361bb3d5c5c9f39d058ce6a4fe1faa8c8f
   msvc-release-x64-vs2022:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: '0'
       - name: clone-submods-bootstrap-headers-boost-develop
@@ -648,13 +737,14 @@ jobs:
           git submodule update --init libs/preprocessor
           git submodule update --init libs/range
           git submodule update --init libs/static_assert
+          git submodule update --init libs/stl_interfaces
           git submodule update --init libs/throw_exception
           git submodule update --init libs/type_traits
           git submodule update --init libs/utility
           git submodule update --init libs/variant2
           ./bootstrap.bat
           ./b2 headers
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ilammy/msvc-dev-cmd@v1
         with:
           toolset: 14.4
@@ -664,6 +754,8 @@ jobs:
         run: |
           set INCLUDE=%cd%;%cd%\png\zlib\zlib-1.3.1.1-2024;%cd%\png\libpng\libpng-1.6.44.git-2024;%cd%\jpeg\jpeg-6b-2022;%cd%\..\boost-root;%INCLUDE%
           MSBuild -m mandelbrot_vs2022.sln -p:useenv=true -p:Configuration=Release -p:Platform=x64 /t:Rebuild
+          cl /nologo /std:c++17 /EHsc /O2 /bigobj test\test_deep_point_finder.cpp /Fe:test_deep_point_finder.exe
+          .\test_deep_point_finder.exe
           dir %cd%\x64\Release\mandelbrot_vs2022.exe
           copy /Y %cd%\x64\Release\mandelbrot_vs2022.exe .
           dir .\mandelbrot_vs2022.exe
@@ -678,5 +770,5 @@ jobs:
           echo "Check SHA1 of PNG"
           echo.
           certutil -hashfile ".\images\tmp\mandelbrot_MANDELBROT_05_SEAHORSES.png"
-          certutil -hashfile ".\images\tmp\mandelbrot_MANDELBROT_05_SEAHORSES.png" SHA1 | findstr "b9c17742f357694d39d325eb9a28d04e0a604027"
+          certutil -hashfile ".\images\tmp\mandelbrot_MANDELBROT_05_SEAHORSES.png" SHA1 | findstr "317340ee5922e1eb4573bc53c48e6a81344f863f"
           echo.

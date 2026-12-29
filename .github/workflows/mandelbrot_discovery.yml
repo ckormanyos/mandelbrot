@@ -1,5 +1,5 @@
 ﻿# ------------------------------------------------------------------------------
-#  Copyright Christopher Kormanyos 2022 - 2024.
+#  Copyright Christopher Kormanyos 2022 - 2026.
 #  Distributed under the Boost Software License,
 #  Version 1.0. (See accompanying file LICENSE_1_0.txt
 #  or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -15,7 +15,7 @@ jobs:
   msvc-release-x64-discovery:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: '0'
       - name: clone-submods-bootstrap-headers-boost-develop
@@ -45,6 +45,7 @@ jobs:
           git submodule update --init libs/preprocessor
           git submodule update --init libs/range
           git submodule update --init libs/static_assert
+          git submodule update --init libs/stl_interfaces
           git submodule update --init libs/throw_exception
           git submodule update --init libs/type_traits
           git submodule update --init libs/utility

@@ -31,7 +31,7 @@ It is intended for _deep_ _dives_ in the Mandelbrot fractal world.
 
 Fractal iterations are carried out with high-precision
 floating-point types such as those found in
-[`Boost.Multiprecision`](https://www.boost.org/doc/libs/1_89_0/libs/multiprecision/doc/html/index.html).
+[`Boost.Multiprecision`](https://www.boost.org/doc/libs/1_90_0/libs/multiprecision/doc/html/index.html).
 Also fixed-point types having sufficient precision should work well
 (although these have not yet been extensively used or tested in this project).
 
@@ -42,10 +42,10 @@ for deep dives.
 
 ## Design
 
-This project uses [`Boost.Multiprecision`](https://www.boost.org/doc/libs/1_89_0/libs/multiprecision/doc/html/index.html)
+This project uses [`Boost.Multiprecision`](https://www.boost.org/doc/libs/1_90_0/libs/multiprecision/doc/html/index.html)
 to implement a high-precision Mandelbrot iteration and visualization.
 Graphic file creation uses
-[`Boost.Gil`](https://www.boost.org/doc/libs/1_89_0/libs/gil/doc/html/index.html).
+[`Boost.Gil`](https://www.boost.org/doc/libs/1_90_0/libs/gil/doc/html/index.html).
 Color-stretching in combination with the histogram method
 is used for creating vivid images. The default color
 scheme uses stretched, amplified and modulated black
@@ -61,7 +61,7 @@ The following design goals have been incorporated.
   - C++ template design allows for flexible interchange of any appropriate kind of big-number type in the classes that implement fractal iteration.
   - The iterative scheme is implemented as a flexible run-time polymorphic function. This allows for the implementation and interchange of multiple kinds of iterative methods, each one realized within its own individual generator class. These can be specifically optimized for the particular iterative case at hand.
   - Visualization of the result uses color-stretching techniques combined with the histogram method.
-  - Graphical representation uses [`Boost.Gil`](https://www.boost.org/doc/libs/1_89_0/libs/gil/doc/html/index.html) in combination with the JPEG-6b library (see [below](#Adaptions-of-and-Notes-on-jpeg-6b)).
+  - Graphical representation uses [`Boost.Gil`](https://www.boost.org/doc/libs/1_90_0/libs/gil/doc/html/index.html) in combination with the JPEG-6b library (see [below](#Adaptions-of-and-Notes-on-jpeg-6b)).
   - Imaging also uses specialized versions of the [libpng](http://www.libpng.org/pub/png) library and the [zlib](https://www.zlib.net) library, in particular [libpng-1.6.44](https://github.com/pnggroup/libpng) and [zlib-1.3.1.1](https://github.com/madler/zlib), with further notes on adaptions still pending.
   - Color schemes can be easily adapted via straightforward creation (or modification) of a skinny derived class.
 
@@ -104,7 +104,7 @@ make the needed output image directory and run `test_mandelbrot.exe` as shown ab
 
 To optionally use `gmp_float`, the [GMP](https://gmplib.org) big-number backend,
 instead of `cpp_dec_float`, where both backends are from
-[`Boost.Multiprecision`](https://www.boost.org/doc/libs/1_89_0/libs/multiprecision/doc/html/index.html),
+[`Boost.Multiprecision`](https://www.boost.org/doc/libs/1_90_0/libs/multiprecision/doc/html/index.html),
 simply use [`build_all_gmp.sh`](./build_all_gmp.sh)
 
 ```bash
@@ -143,7 +143,7 @@ This image has the following features and parameters.
   - The square image has $2048 {\times} 2048$ pixels.
   - Centered at the point $(-0.75+i~0.0)$.
   - Uses a half-width of $1.35$.
-  - Computed with $2,000$ iteratons using the `cpp_dec_float` type from [`Boost.Multiprecision`](https://www.boost.org/doc/libs/1_89_0/libs/multiprecision/doc/html/index.html) instantiated with $37$ decimal digits of precision.
+  - Computed with $2,000$ iteratons using the `cpp_dec_float` type from [`Boost.Multiprecision`](https://www.boost.org/doc/libs/1_90_0/libs/multiprecision/doc/html/index.html) instantiated with $37$ decimal digits of precision.
 
 ### Swirly Seahorses and Mini Mandelbrot
 
@@ -157,7 +157,7 @@ This image has the following features and parameters.
   - The square image has $2048 {\times} 2048$ pixels.
   - Centered at the point $(-0.7453983606667815+i~0.1125046349959942)$.
   - Uses a half-width of $1.76{\times}10^{-12}$.
-  - Computed with $2,000$ iteratons using the `cpp_dec_float` type from [`Boost.Multiprecision`](https://www.boost.org/doc/libs/1_89_0/libs/multiprecision/doc/html/index.html) instantiated with $37$ decimal digits of precision.
+  - Computed with $2,000$ iteratons using the `cpp_dec_float` type from [`Boost.Multiprecision`](https://www.boost.org/doc/libs/1_90_0/libs/multiprecision/doc/html/index.html) instantiated with $37$ decimal digits of precision.
 
 ### A Deep Dive
 
@@ -173,7 +173,7 @@ This image has the the following features and parameters.
   - Centered at the point $(-1.2951890821477774570170641771856819267{\ldots}+i~0.44093698267832013888090367835626261211{\ldots})$.
   - See the configuration code [mandelbrot_cfg_MANDELBROT_09_DEEP_DIVE_02.h](https://github.com/ckormanyos/mandelbrot/tree/main/mandelbrot/cfg/mandelbrot_cfg_MANDELBROT_09_DEEP_DIVE_02.h) for the full precision of the center point.
   - Uses a half-width of $2.55{\times}10^{-55}$.
-  - Computed with $15,000$ iteratons using the `cpp_dec_float` type from [`Boost.Multiprecision`](https://www.boost.org/doc/libs/1_89_0/libs/multiprecision/doc/html/index.html) instantiated with $95$ decimal digits of precision.
+  - Computed with $15,000$ iteratons using the `cpp_dec_float` type from [`Boost.Multiprecision`](https://www.boost.org/doc/libs/1_90_0/libs/multiprecision/doc/html/index.html) instantiated with $95$ decimal digits of precision.
 
 ### A Deeper Dive
 
@@ -189,7 +189,7 @@ This image has the the following features and parameters.
   - Centered at the point $(-1.7683830049648722692890015019043698317{\ldots}-i~0.0035564756051580419085635598914228270{\ldots})$.
   - See the configuration code [mandelbrot_cfg_MANDELBROT_60_SATELITE_REGION_01.h](https://github.com/ckormanyos/mandelbrot/tree/main/mandelbrot/cfg/mandelbrot_cfg_MANDELBROT_60_SATELITE_REGION_01.h) for the full precision of the center point.
   - Uses a half-width of $8.1{\times}10^{-95}$.
-  - Computed with $60,000$ iteratons using the `cpp_dec_float` type from [`Boost.Multiprecision`](https://www.boost.org/doc/libs/1_89_0/libs/multiprecision/doc/html/index.html) instantiated with $95$ decimal digits of precision.
+  - Computed with $60,000$ iteratons using the `cpp_dec_float` type from [`Boost.Multiprecision`](https://www.boost.org/doc/libs/1_90_0/libs/multiprecision/doc/html/index.html) instantiated with $95$ decimal digits of precision.
 
 ### A Really Deep Dive
 
@@ -207,7 +207,7 @@ This image has the the following features and parameters.
   - Centered at the point $(0.3602404434376143632361252444495453084{\ldots}-i~0.6413130610648031748603750151793020665{\ldots})$.
   - See the configuration code [`mandelbrot_cfg_MANDELBROT_20_ZOOM_VERY_DEEP_00.h`](https://github.com/ckormanyos/mandelbrot/tree/main/mandelbrot/cfg/mandelbrot_cfg_MANDELBROT_20_ZOOM_VERY_DEEP_00.h) for the full precision of the center point provided with slightly more than $1,000$ decimal places.
   - Uses a half-width of $4.4 {\times} 10^{-311}$.
-  - Computed with $60,000$ iteratons using the `cpp_dec_float` type from [`Boost.Multiprecision`](https://www.boost.org/doc/libs/1_89_0/libs/multiprecision/doc/html/index.html) in combination with low-order perturbative iteration having $24$ decimal digits of precision. The central point of the calculation is instantiated with $365$ decimal digits of precision.
+  - Computed with $60,000$ iteratons using the `cpp_dec_float` type from [`Boost.Multiprecision`](https://www.boost.org/doc/libs/1_90_0/libs/multiprecision/doc/html/index.html) in combination with low-order perturbative iteration having $24$ decimal digits of precision. The central point of the calculation is instantiated with $365$ decimal digits of precision.
 
 ## Using `ckormanyos/mandelbrot`
 
@@ -345,6 +345,81 @@ Further details of the perturbative calculation are briefly described in the fol
   - $z_{k}$ is calculated for one reference point (i.e., the center of the picture) with high precision and used for the transformation.
   - There are constraints on the central point. The number of iterations prior to its escape needs to be higher than those for the orbital points. Interestingly enough, however, the point does not necessarily need to be bound.
 
+### Perturbation with Series Approximation
+
+The backend `mandelbrot_generator_perturbative_sa` adds two things to the algorithm above,
+for deep zooms in which every pixel offset $d$ is smaller than $2^{-500}$.
+It is selected by setting `my_mandelbrot_generator_type` in a configuration header.
+
+**Series approximation.** While $e_{k}$ is small, it is close to a cubic polynomial in $d$
+
+$$
+e_{k} \approx A_{k} d + B_{k} d^{2} + C_{k} d^{3}{\mbox{.}}
+$$
+
+Inserting this into $e_{k+1} = e_{k}^{2} + 2 z_{k} e_{k} + d$ and comparing powers of $d$ gives
+
+$$
+A_{k+1} = 2 z_{k} A_{k} + 1{\mbox{,}}~~~
+B_{k+1} = 2 z_{k} B_{k} + A_{k}^{2}{\mbox{,}}~~~
+C_{k+1} = 2 z_{k} C_{k} + 2 A_{k} B_{k}{\mbox{,}}
+$$
+
+starting from $A_{0} = B_{0} = C_{0} = 0$.
+The coefficients depend only on the reference orbit, so they are computed once for the whole image.
+The series is followed as long as the cubic term stays much smaller than the linear one,
+
+$$
+|C_{k}|~d_{max}^{2} < 2^{-18}~|A_{k}|{\mbox{,}}
+$$
+
+where $d_{max}$ is the largest pixel offset (the program compares binary exponents).
+Each pixel then starts from the last accepted $k$ instead of from zero.
+This is a practical test, not a proven error bound.
+
+**Extended exponent.** Offsets this small underflow `double`, so the remaining iterations use
+a `double` mantissa with a separate 64-bit exponent.
+
+At a magnification near $4.4 \times 10^{-311}$ with 60000 iterations and $64 \times 64$ pixels,
+57190 iterations are skipped and the iteration counts are equal to those of
+`mandelbrot_generator_perturbative` in all 4096 pixels
+(measurements in [PR-207](https://github.com/ckormanyos/mandelbrot/pull/207)).
+
+See also [Deep Zoom Theory: Series Approximation](https://mathr.co.uk/blog/2021-05-14_deep_zoom_theory_and_practice.html#a2021-05-14_deep_zoom_theory_and_practice_series_approximation).
+
+### Finding Very Deep Points with Spiral and Minibrot Presets
+
+The header `mandelbrot_deep_point_finder.h` computes centers of very small minibrots,
+and the program `examples/find_deep_point.cpp` writes them as configuration headers.
+It needs C++17 and Boost.Multiprecision.
+
+A _nucleus_ of period $p$ is a point $c$ at which the orbit $z_{0} = 0$, $z_{k+1} = z_{k}^{2} + c$
+returns to zero, $z_{p}(c) = 0$. There is a minibrot around it. It is found in three steps.
+
+  - Period: with the derivative $z^{\prime}_{k+1} = 2 z_{k} z^{\prime}_{k} + 1$, the period of the lowest-period nucleus near a guess is taken as the first $n$ with $|z_{n}| < r~|z^{\prime}_{n}|$, where $r$ is the search radius. See [Newton's method for periodic points](https://mathr.co.uk/blog/2018-11-17_newtons_method_for_periodic_points.html).
+  - Center: Newton's method, $c \rightarrow c - z_{p}(c) / z^{\prime}_{p}(c)$, with the number of digits doubling as the step shrinks.
+  - Size: with $\lambda_{n} = \prod_{k=1}^{n} 2 z_{k}$ and $\beta = 1 + \sum_{n=1}^{p-1} 1 / \lambda_{n}$, the minibrot has the approximate size $s = 1 / (\beta~\lambda_{p-1}^{2})$. See [Deriving the size estimate](https://mathr.co.uk/blog/2016-12-24_deriving_the_size_estimate.html).
+
+The search then repeats close to the minibrot just found, which gives a much smaller one.
+The program has four views.
+
+| View | Search | Half-width of the image | Default depth |
+| :--- | :--- | :---: | :---: |
+| `spirals` | from the seahorse valley, at distance about $\lvert s\rvert^{0.875}$ | $\lvert s\rvert^{0.875}$ | $10^{-40}$ |
+| `tentacles` | from $c = i$ | $\lvert s\rvert^{0.75}$ | $10^{-100}$ |
+| `halfway` | from $c = i$ | $\lvert s\rvert^{0.5}$ | $10^{-100}$ |
+| `minibrot` | from $c = i$ | $2~\lvert s\rvert$ | $10^{-100}$ |
+
+The arguments are the depth, the output file and the view.
+
+```
+g++ -std=c++17 -O3 -I. -I<path-to-boost> examples/find_deep_point.cpp -o find_deep_point
+./find_deep_point 40 mandelbrot_cfg_MANDELBROT_XX_DEEP_POINT.h spirals
+```
+
+This example finds nuclei of periods 101, 336 and 1068, and writes a header
+with 113 decimal digits and 10680 iterations.
+
 ## Testing and Continuous Integration
 
 Continuous integration runs on Ubuntu and MacOS with both GCC/clang
@@ -381,7 +456,7 @@ of _the_ _Independent_ _JPEG_ _Group's_ _software_.
 
 The following adaptions have been performed.
 
-  - Test/compile only the subset of functions empirically found to be needed for use with [Boost.Gil](https://www.boost.org/doc/libs/1_89_0/libs/gil/doc/html/index.html).
+  - Test/compile only the subset of functions empirically found to be needed for use with [Boost.Gil](https://www.boost.org/doc/libs/1_90_0/libs/gil/doc/html/index.html).
   - Adapt to VS compiler and VS solution workspace (when building with MSVC).
   - Use GNUmake to build the JPEG library (when building on `*nix`).
   - Run the `*.c`/`*.h` files through the [Artistic Style](http://astyle.sourceforge.net/astyle.html) automatic code formatter, using a version of _AStyle_ from somewhere around 2015.

@@ -43,11 +43,11 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
-    <IncludePath>$(SolutionDir)png\zlib\zlib-1.3.1.1-2024;$(SolutionDir)png\libpng\libpng-1.6.44.git-2024;$(SolutionDir)jpeg\jpeg-6b-2022;$(SolutionDir);C:\ChrisGitRepos\modular_boost\multiprecision\include;C:\boost\boost_1_89_0;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)png\zlib\zlib-1.3.1.1-2024;$(SolutionDir)png\libpng\libpng-1.6.44.git-2024;$(SolutionDir)jpeg\jpeg-6b-2022;$(SolutionDir);C:\ChrisGitRepos\modular_boost\multiprecision\include;C:\boost\boost_1_90_0;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
-    <IncludePath>$(SolutionDir)png\zlib\zlib-1.3.1.1-2024;$(SolutionDir)png\libpng\libpng-1.6.44.git-2024;$(SolutionDir)jpeg\jpeg-6b-2022;$(SolutionDir);C:\ChrisGitRepos\modular_boost\multiprecision\include;C:\boost\boost_1_89_0;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)png\zlib\zlib-1.3.1.1-2024;$(SolutionDir)png\libpng\libpng-1.6.44.git-2024;$(SolutionDir)jpeg\jpeg-6b-2022;$(SolutionDir);C:\ChrisGitRepos\modular_boost\multiprecision\include;C:\boost\boost_1_90_0;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -157,6 +157,7 @@
     <ClInclude Include="mandelbrot\mandelbrot_config_base.h" />
     <ClInclude Include="mandelbrot\mandelbrot_generator.h" />
     <ClInclude Include="mandelbrot\mandelbrot_generator_perturbative.h" />
+    <ClInclude Include="mandelbrot\mandelbrot_generator_perturbative_sa.h" />
     <ClInclude Include="mandelbrot\mandelbrot_generator_trivial.h" />
     <ClInclude Include="mandelbrot\mandelbrot_text_output.h" />
   </ItemGroup>
@@ -165,6 +166,7 @@
     <None Include=".gitignore" />
     <None Include="build_all.sh" />
     <None Include="build_all_gmp.sh" />
+    <None Include="build_all_specific_header.sh" />
     <None Include="codecov.yml" />
     <None Include="sonar-project.properties" />
   </ItemGroup>

@@ -123,6 +123,9 @@
     <ClInclude Include="mandelbrot\mandelbrot_generator_perturbative.h">
       <Filter>Source Files\mandelbrot</Filter>
     </ClInclude>
+    <ClInclude Include="mandelbrot\mandelbrot_generator_perturbative_sa.h">
+      <Filter>Source Files\mandelbrot</Filter>
+    </ClInclude>
     <ClInclude Include="mandelbrot\mandelbrot_generator_trivial.h">
       <Filter>Source Files\mandelbrot</Filter>
     </ClInclude>
@@ -212,6 +215,7 @@
     <None Include="build_all_gmp.sh" />
     <None Include="codecov.yml" />
     <None Include="sonar-project.properties" />
+    <None Include="build_all_specific_header.sh" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="LICENSE_1_0.txt" />
