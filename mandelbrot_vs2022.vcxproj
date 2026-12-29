@@ -166,6 +166,7 @@
     <None Include=".gitignore" />
     <None Include="build_all.sh" />
     <None Include="build_all_gmp.sh" />
+    <None Include="build_all_specific_header.sh" />
     <None Include="codecov.yml" />
     <None Include="sonar-project.properties" />
   </ItemGroup>

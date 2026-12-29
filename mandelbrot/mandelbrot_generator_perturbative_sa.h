@@ -10,7 +10,7 @@
 #ifndef MANDELBROT_MANDELBROT_GENERATOR_PERTURBATIVE_SA_H
   #define MANDELBROT_MANDELBROT_GENERATOR_PERTURBATIVE_SA_H
 
-  #include <mandelbrot/mandelbrot_generator_perturbative.h>
+  #include <mandelbrot/mandelbrot_generator.h>
 
   #include <algorithm>
   #include <atomic>
