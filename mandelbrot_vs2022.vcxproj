@@ -96,6 +96,10 @@
     </PreBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="test\test_deep_point_finder.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="test\test_mandelbrot.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -155,6 +159,7 @@
     <ClInclude Include="mandelbrot\mandelbrot_color_stretch.h" />
     <ClInclude Include="mandelbrot\mandelbrot_config.h" />
     <ClInclude Include="mandelbrot\mandelbrot_config_base.h" />
+    <ClInclude Include="mandelbrot\mandelbrot_deep_point_finder.h" />
     <ClInclude Include="mandelbrot\mandelbrot_generator.h" />
     <ClInclude Include="mandelbrot\mandelbrot_generator_perturbative.h" />
     <ClInclude Include="mandelbrot\mandelbrot_generator_perturbative_sa.h" />

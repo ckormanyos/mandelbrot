@@ -22,6 +22,9 @@
     <ClCompile Include="test\test_mandelbrot.cpp">
       <Filter>Source Files\test</Filter>
     </ClCompile>
+    <ClCompile Include="test\test_deep_point_finder.cpp">
+      <Filter>Source Files\test</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="mandelbrot\mandelbrot_color_functions.h">
@@ -206,6 +209,9 @@
     </ClInclude>
     <ClInclude Include="mandelbrot\cfg\mandelbrot_cfg_MANDELBROT_66_SATELITE_REGION_07.h">
       <Filter>Source Files\mandelbrot\cfg</Filter>
+    </ClInclude>
+    <ClInclude Include="mandelbrot\mandelbrot_deep_point_finder.h">
+      <Filter>Source Files\mandelbrot</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
