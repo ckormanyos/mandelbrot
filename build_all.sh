@@ -110,8 +110,8 @@ res_maketest=$?
 echo
 
 FINDER_STD=${MY_STD}
-if [[ "${FINDER_STD}" == "c++14" ]]; then
-    FINDER_STD=c++17
+if [[ "${FINDER_STD}" == "c++14" || "${FINDER_STD}" == "c++17" ]]; then
+    FINDER_STD="c++20"
 fi
 
 echo 'compile and link test/test_deep_point_finder.cpp to test_deep_point_finder.exe'

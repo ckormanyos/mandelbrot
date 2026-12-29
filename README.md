@@ -55,7 +55,7 @@ The multithreading dispatcher uses $(n-1)$
 of the available CPU cores that can be found using hardware concurrency.
 
 The following design goals have been incorporated.
-  - `ckormanyos/mandelbrot` is written in header-only C++14, and compatible through C++14, 17, 20, 23 and beyond.
+  - `ckormanyos/mandelbrot` is written in header-only C++20, and compatible through C++20, 23 and beyond.
   - Support rectangular (including square) images having essentially any size and magnification, provided that the precision of the iteration type is set accordingly.
   - The inner loop that performs the work of fractal iteration uses multiple, parallel CPU cores.
   - C++ template design allows for flexible interchange of any appropriate kind of big-number type in the classes that implement fractal iteration.
@@ -396,7 +396,7 @@ It needs C++17 and Boost.Multiprecision.
 A _nucleus_ of period $p$ is a point $c$ at which the orbit $z_{0} = 0$, $z_{k+1} = z_{k}^{2} + c$
 returns to zero, $z_{p}(c) = 0$. There is a minibrot around it. It is found in three steps.
 
-  - Period: with the derivative $z^{\prime}_{k+1} = 2 z_{k} z^{\prime}_{k} + 1$, the period of the lowest-period nucleus near a guess is taken as the first $n$ with $|z_{n}| < r~|z^{\prime}_{n}|$, where $r$ is the search radius. See [Newton's method for periodic points](https://mathr.co.uk/blog/2018-11-17_newtons_method_for_periodic_points.html).
+  - Period: with the derivative $`z'_{k+1} = 2 z_{k} z'_{k} + 1`$, the period of the lowest-period nucleus near a guess is taken as the first $n$ with $|z_{n}| < r~|z^{\prime}_{n}|$, where $r$ is the search radius. See [Newton's method for periodic points](https://mathr.co.uk/blog/2018-11-17_newtons_method_for_periodic_points.html).
   - Center: Newton's method, $c \rightarrow c - z_{p}(c) / z^{\prime}_{p}(c)$, with the number of digits doubling as the step shrinks.
   - Size: with $\lambda_{n} = \prod_{k=1}^{n} 2 z_{k}$ and $\beta = 1 + \sum_{n=1}^{p-1} 1 / \lambda_{n}$, the minibrot has the approximate size $s = 1 / (\beta~\lambda_{p-1}^{2})$. See [Deriving the size estimate](https://mathr.co.uk/blog/2016-12-24_deriving_the_size_estimate.html).
 
@@ -413,7 +413,7 @@ The program has four views.
 The arguments are the depth, the output file and the view.
 
 ```
-g++ -std=c++17 -O3 -I. -I<path-to-boost> examples/find_deep_point.cpp -o find_deep_point
+g++ -std=c++20 -O3 -I. -I<path-to-boost> examples/find_deep_point.cpp -o find_deep_point
 ./find_deep_point 40 mandelbrot_cfg_MANDELBROT_XX_DEEP_POINT.h spirals
 ```
 
