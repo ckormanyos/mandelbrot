@@ -345,6 +345,14 @@ Further details of the perturbative calculation are briefly described in the fol
   - $z_{k}$ is calculated for one reference point (i.e., the center of the picture) with high precision and used for the transformation.
   - There are constraints on the central point. The number of iterations prior to its escape needs to be higher than those for the orbital points. Interestingly enough, however, the point does not necessarily need to be bound.
 
+### Perturbation with Series Approximation
+
+TODO
+
+### Finding Very Deep Points with Spiral and Minibrot Presets
+
+TODO
+
 ## Testing and Continuous Integration
 
 Continuous integration runs on Ubuntu and MacOS with both GCC/clang
