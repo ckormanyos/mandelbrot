@@ -28,7 +28,7 @@
   constexpr int  MANDELBROT_ITERATION_DIGITS10      =      28;
   constexpr int  MANDELBROT_CALCULATION_PIXELS_X    =    2048;
   constexpr int  MANDELBROT_CALCULATION_PIXELS_Y    =    2048;
-  constexpr int  MANDELBROT_CALCULATION_ITERATIONS  =  180000;
+  constexpr int  MANDELBROT_CALCULATION_ITERATIONS  =  140000;
 
   constexpr char MANDELBROT_POINT_DX_HALF[]         = "8.1E-206";
   constexpr char MANDELBROT_POINT_DY_HALF[]         = "8.1E-206";

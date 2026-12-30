@@ -116,8 +116,19 @@
 
       static_cast<void>(my_text_output.write("Write output files " + str_filename + ".jpg and .png\n"));
 
-      boost::gil::jpeg_write_view(str_filename + std::string(".jpg"), mandelbrot_view);
-      boost::gil::png_write_view (str_filename + std::string(".png"), mandelbrot_view);
+      try
+      {
+        boost::gil::jpeg_write_view(str_filename + std::string(".jpg"), mandelbrot_view);
+        boost::gil::png_write_view (str_filename + std::string(".png"), mandelbrot_view);
+      }
+      catch(std::exception& e)
+      {
+        std::stringstream strm { };
+
+        strm << e.what() << "\nError: could not write output files. Check relative path.\n";
+
+        static_cast<void>(my_text_output.write(strm.str()));
+      }
     }
 
     auto get_mandelbrot_iteration_matrix() noexcept -> my_iteration_matrix_type& { return mandelbrot_iteration_matrix; }
