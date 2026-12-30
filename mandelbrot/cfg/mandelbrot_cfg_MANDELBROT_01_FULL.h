@@ -8,11 +8,7 @@
 #ifndef MANDELBROT_CFG_MANDELBROT_01_FULL_2022_02_24_H
   #define MANDELBROT_CFG_MANDELBROT_01_FULL_2022_02_24_H
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
-  namespace ckormanyos::mandelbrot::config {
-  #else
   namespace ckormanyos { namespace mandelbrot { namespace config { // NOLINT(modernize-concat-nested-namespaces)
-  #endif
 
   // This is the classic full immage.
 
@@ -32,12 +28,6 @@
   template<typename CoordPntNumericType, typename IterateNumericType>
   using my_mandelbrot_generator_type = ::ckormanyos::mandelbrot::mandelbrot_generator_trivial<CoordPntNumericType, IterateNumericType>;
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   } // namespace ckormanyos::mandelbrot::config
-  #else
-  } // namespace config
-  } // namespace mandelbrot
-  } // namespace ckormanyos
-  #endif
 
 #endif // MANDELBROT_CFG_MANDELBROT_01_FULL_2022_02_24_H

@@ -26,11 +26,7 @@
   #define MANDELBROT_TEST_OPTION_EXERCISE_PERTURBATIVE
   #endif
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   namespace ckormanyos::mandelbrot::config {
-  #else
-  namespace ckormanyos { namespace mandelbrot { namespace config { // NOLINT(modernize-concat-nested-namespaces)
-  #endif
 
   // This is a swirly seahorse image.
 
@@ -64,12 +60,6 @@
   using my_mandelbrot_generator_type = ::ckormanyos::mandelbrot::mandelbrot_generator_perturbative<CoordPntNumericType, IterateNumericType>;
   #endif
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   } // namespace ckormanyos::mandelbrot::config
-  #else
-  } // namespace config
-  } // namespace mandelbrot
-  } // namespace ckormanyos
-  #endif
 
 #endif // MANDELBROT_CFG_MANDELBROT_CFG_05_SEAHORSES_H

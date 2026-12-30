@@ -8,11 +8,7 @@
 #ifndef MANDELBROT_CFG_MANDELBROT_08_DEEP_DIVE_01_2022_03_14_H
   #define MANDELBROT_CFG_MANDELBROT_08_DEEP_DIVE_01_2022_03_14_H
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   namespace ckormanyos::mandelbrot::config {
-  #else
-  namespace ckormanyos { namespace mandelbrot { namespace config { // NOLINT(modernize-concat-nested-namespaces)
-  #endif
 
   // This is a deep zoom image.
   // Note: Use 143 or more decimal digits for this iteration.
@@ -33,12 +29,6 @@
   template<typename CoordPntNumericType, typename IterateNumericType>
   using my_mandelbrot_generator_type = ::ckormanyos::mandelbrot::mandelbrot_generator_perturbative<CoordPntNumericType, IterateNumericType>;
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   } // namespace ckormanyos::mandelbrot::config
-  #else
-  } // namespace config
-  } // namespace mandelbrot
-  } // namespace ckormanyos
-  #endif
 
 #endif // MANDELBROT_CFG_MANDELBROT_08_DEEP_DIVE_01_2022_03_14_H

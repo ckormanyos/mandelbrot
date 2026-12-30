@@ -8,11 +8,7 @@
 #ifndef MANDELBROT_CFG_MANDELBROT_40_SEAHORSE_DIVE_01_2024_03_31_H
   #define MANDELBROT_CFG_MANDELBROT_40_SEAHORSE_DIVE_01_2024_03_31_H
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   namespace ckormanyos::mandelbrot::config {
-  #else
-  namespace ckormanyos { namespace mandelbrot { namespace config { // NOLINT(modernize-concat-nested-namespaces)
-  #endif
 
   constexpr char MANDELBROT_FILENAME_STRING[]       = "MANDELBROT_40_SEAHORSE_DIVE_01";
 
@@ -30,12 +26,6 @@
   template<typename CoordPntNumericType, typename IterateNumericType>
   using my_mandelbrot_generator_type = ::ckormanyos::mandelbrot::mandelbrot_generator_trivial<CoordPntNumericType, IterateNumericType>;
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   } // namespace ckormanyos::mandelbrot::config
-  #else
-  } // namespace config
-  } // namespace mandelbrot
-  } // namespace ckormanyos
-  #endif
 
 #endif // MANDELBROT_CFG_MANDELBROT_40_SEAHORSE_DIVE_01_2024_03_31_H

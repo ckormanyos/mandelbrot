@@ -43,11 +43,11 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
-    <IncludePath>$(SolutionDir)png\zlib\zlib-1.3.1.1-2024;$(SolutionDir)png\libpng\libpng-1.6.44.git-2024;$(SolutionDir)jpeg\jpeg-6b-2022;$(SolutionDir);C:\ChrisGitRepos\modular_boost\multiprecision\include;C:\boost\boost_1_90_0;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir);$(SolutionDir)png\zlib\zlib-1.3.1.1-2024;$(SolutionDir)png\libpng\libpng-1.6.44.git-2024;$(SolutionDir)jpeg\jpeg-6b-2022;C:\boost\boost_1_93_0;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
-    <IncludePath>$(SolutionDir)png\zlib\zlib-1.3.1.1-2024;$(SolutionDir)png\libpng\libpng-1.6.44.git-2024;$(SolutionDir)jpeg\jpeg-6b-2022;$(SolutionDir);C:\ChrisGitRepos\modular_boost\multiprecision\include;C:\boost\boost_1_90_0;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir);$(SolutionDir)png\zlib\zlib-1.3.1.1-2024;$(SolutionDir)png\libpng\libpng-1.6.44.git-2024;$(SolutionDir)jpeg\jpeg-6b-2022;C:\boost\boost_1_93_0;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -135,6 +135,7 @@
     <ClInclude Include="mandelbrot\cfg\mandelbrot_cfg_MANDELBROT_31_ZOOM_ANOTHER_01.h" />
     <ClInclude Include="mandelbrot\cfg\mandelbrot_cfg_MANDELBROT_32_ZOOM_ANOTHER_02.h" />
     <ClInclude Include="mandelbrot\cfg\mandelbrot_cfg_MANDELBROT_40_SEAHORSE_DIVE_01.h" />
+    <ClInclude Include="mandelbrot\cfg\mandelbrot_cfg_MANDELBROT_41_SEAHORSE_SPIRALS_01.h" />
     <ClInclude Include="mandelbrot\cfg\mandelbrot_cfg_MANDELBROT_45_SEAHORSE_OTHER_01_magnify51.h" />
     <ClInclude Include="mandelbrot\cfg\mandelbrot_cfg_MANDELBROT_46_SEAHORSE_AREA_02.h" />
     <ClInclude Include="mandelbrot\cfg\mandelbrot_cfg_MANDELBROT_50_TENDRIL_AREA_01.h" />

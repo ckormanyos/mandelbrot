@@ -11,15 +11,9 @@
   #include <algorithm>
   #include <cmath>
   #include <cstdint>
-  #if (defined(__cpp_lib_math_constants) && (__cpp_lib_math_constants >= 201907L))
   #include <numbers>
-  #endif
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   namespace ckormanyos::mandelbrot::color {
-  #else
-  namespace ckormanyos { namespace mandelbrot { namespace color { // NOLINT(modernize-concat-nested-namespaces)
-  #endif
 
   class color_functions_base
   {
@@ -43,11 +37,7 @@
 
     static auto color_phaser_01(std::uint_fast32_t c) -> std::uint_fast32_t
     {
-      #if (defined(__cpp_lib_math_constants) && (__cpp_lib_math_constants >= 201907L))
       constexpr float val_pi { std::numbers::pi_v<float> };
-      #else
-      constexpr float val_pi { 3.1415926535897932385F };
-      #endif
 
       const float
         color_phase
@@ -121,12 +111,6 @@
   };
   // LCOV_EXCL_STOP
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   } // namespace ckormanyos::mandelbrot::color
-  #else
-  } // namespace color
-  } // namespace mandelbrot
-  } // namespace ckormanyos
-  #endif
 
 #endif // MANDELBROT_MANDELBROT_COLOR_FUNCTIONS_H

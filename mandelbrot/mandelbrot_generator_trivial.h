@@ -15,21 +15,13 @@
   #include <atomic>
   #include <cstddef>
   #include <cstdint>
-  #if (defined(__cpp_lib_format) && (__cpp_lib_format >= 201907L))
-  #include <format>
-  #else
   #include <iomanip>
-  #endif
   #include <limits>
   #include <sstream>
   #include <type_traits>
   #include <vector>
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   namespace ckormanyos::mandelbrot {
-  #else
-  namespace ckormanyos { namespace mandelbrot { // NOLINT(modernize-concat-nested-namespaces)
-  #endif
 
   // This class generates the rows of the mandelbrot iteration.
   // The coordinates are set up according to the Mandelbrot configuration.
@@ -107,17 +99,6 @@
                 / static_cast<float>(y_coord.size())
               };
 
-            #if (defined(__cpp_lib_format) && (__cpp_lib_format >= 201907L))
-            const std::string str_calc =
-              std::format
-              (
-                "Calculating Mandelbrot image at row {} of {}. "
-                "Total processed so far: {:.1f}%. Have patience.\r",
-                unordered_parallel_row_count,
-                y_coord.size(),
-                percent
-              );
-            #else
             std::stringstream strm { };
 
             strm << "Calculating Mandelbrot image at row "
@@ -131,7 +112,6 @@
                  << "%. Have patience.\r";
 
             const std::string str_calc { strm.str() };
-            #endif
 
             static_cast<void>(my_text_output.write(str_calc));
           }
@@ -197,11 +177,6 @@
     }
   };
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   } // namespace ckormanyos::mandelbrot
-  #else
-  } // namespace mandelbrot
-  } // namespace ckormanyos
-  #endif
 
 #endif // MANDELBROT_MANDELBROT_GENERATOR_TRIVIAL_H

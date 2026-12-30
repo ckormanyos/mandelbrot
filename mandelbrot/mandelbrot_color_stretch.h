@@ -12,11 +12,7 @@
   #include <cmath>
   #include <cstdint>
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   namespace ckormanyos::mandelbrot::color {
-  #else
-  namespace ckormanyos { namespace mandelbrot { namespace color { // NOLINT(modernize-concat-nested-namespaces)
-  #endif
 
   class color_stretch_base
   {
@@ -101,12 +97,6 @@
     }
   };
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   } // namespace ckormanyos::mandelbrot::color
-  #else
-  } // namespace color
-  } // namespace mandelbrot
-  } // namespace ckormanyos
-  #endif
 
 #endif // MANDELBROT_MANDELBROT_COLOR_STRETCH_H

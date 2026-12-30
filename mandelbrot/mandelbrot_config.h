@@ -15,11 +15,7 @@
 
   #include <string>
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   namespace ckormanyos::mandelbrot {
-  #else
-  namespace ckormanyos { namespace mandelbrot { // NOLINT(modernize-concat-nested-namespaces)
-  #endif
 
   template<typename CoordPntNumericType,
            typename IterateNumericType,
@@ -95,11 +91,6 @@
     MANDELBROT_NODISCARD auto step_y() const -> const my_coord_pnt_numeric_type& override { return my_step_y; }
   };
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   } // namespace ckormanyos::mandelbrot
-  #else
-  } // namespace mandelbrot
-  } // namespace ckormanyos
-  #endif
 
 #endif // MANDELBROT_MANDELBROT_CONFIG_H

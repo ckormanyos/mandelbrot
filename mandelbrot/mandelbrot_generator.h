@@ -24,11 +24,7 @@
   #include <ostream>
   #include <string>
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   namespace ckormanyos::mandelbrot {
-  #else
-  namespace ckormanyos { namespace mandelbrot { // NOLINT(modernize-concat-nested-namespaces)
-  #endif
 
   // This class generates the rows of the mandelbrot iteration.
   // The coordinates are set up according to the Mandelbrot configuration.
@@ -118,7 +114,7 @@
       static_cast<void>(my_text_output.write("Apply color functions.\n"));
       apply_color_functions(x_coord, y_coord, color_functions);
 
-      static_cast<void>(my_text_output.write("Write output JPEG file " + str_filename + ".\n"));
+      static_cast<void>(my_text_output.write("Write output files " + str_filename + ".jpg and .png\n"));
 
       boost::gil::jpeg_write_view(str_filename + std::string(".jpg"), mandelbrot_view);
       boost::gil::png_write_view (str_filename + std::string(".png"), mandelbrot_view);
@@ -200,11 +196,6 @@
            typename IterateNumericType>
   mandelbrot_text_output_cout mandelbrot_generator<CoordPntNumericType, IterateNumericType>::my_standard_output { }; // NOLINT(cppcoreguidelines-avoid-non-const-global-variables,hicpp-uppercase-literal-suffix,readability-uppercase-literal-suffix)
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   } // namespace ckormanyos::mandelbrot
-  #else
-  } // namespace mandelbrot
-  } // namespace ckormanyos
-  #endif
 
 #endif // MANDELBROT_MANDELBROT_GENERATOR_H
