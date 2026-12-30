@@ -13,11 +13,7 @@
   #include <cstdint>
   #include <utility>
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   namespace ckormanyos::mandelbrot {
-  #else
-  namespace ckormanyos { namespace mandelbrot { // NOLINT(modernize-concat-nested-namespaces)
-  #endif
 
   // Declare a base class for the Mandelbrot configuration.
   template<typename CoordPntNumericType,
@@ -97,11 +93,6 @@
     }
   };
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   } // namespace ckormanyos::mandelbrot
-  #else
-  } // namespace mandelbrot
-  } // namespace ckormanyos
-  #endif
 
 #endif // MANDELBROT_MANDELBROT_CONFIG_BASE_H

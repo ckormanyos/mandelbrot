@@ -14,11 +14,7 @@
   #include <iostream>
   #include <string>
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   namespace ckormanyos::mandelbrot {
-  #else
-  namespace ckormanyos { namespace mandelbrot {
-  #endif
 
   class mandelbrot_text_output_base
   {
@@ -60,11 +56,6 @@
     }
   };
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   } // namespace ckormanyos::mandelbrot
-  #else
-  } // namespace mandelbrot
-  } // namespace ckormanyos
-  #endif
 
 #endif // MANDELBROT_MANDELBROT_TEXT_OUTPUT_H

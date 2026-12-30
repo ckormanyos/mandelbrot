@@ -8,11 +8,7 @@
 #ifndef MANDELBROT_CFG_MANDELBROT_04_SWIRL_2022_03_14_H
   #define MANDELBROT_CFG_MANDELBROT_04_SWIRL_2022_03_14_H
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   namespace ckormanyos::mandelbrot::config {
-  #else
-  namespace ckormanyos { namespace mandelbrot { namespace config { // NOLINT(modernize-concat-nested-namespaces)
-  #endif
 
   // This is a fanning swirl image.
 
@@ -32,12 +28,6 @@
   template<typename CoordPntNumericType, typename IterateNumericType>
   using my_mandelbrot_generator_type = ::ckormanyos::mandelbrot::mandelbrot_generator_trivial<CoordPntNumericType, IterateNumericType>;
 
-  #if (defined(MANDELBROT_CXX_VERSION) && (MANDELBROT_CXX_VERSION >= 201703L))
   } // namespace ckormanyos::mandelbrot::config
-  #else
-  } // namespace config
-  } // namespace mandelbrot
-  } // namespace ckormanyos
-  #endif
 
 #endif // MANDELBROT_CFG_MANDELBROT_04_SWIRL_2022_03_14_H
