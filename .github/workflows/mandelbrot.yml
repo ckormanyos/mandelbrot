@@ -104,6 +104,7 @@ jobs:
           mkdir -p images/tmp
           ./test_mandelbrot.exe
           ./test_deep_point_finder.exe
+          ./test_mandelbrot_function.exe
           ls -la ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg
           echo 'sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg'
           sha1sum ./images/tmp/mandelbrot_MANDELBROT_05_SEAHORSES.jpg

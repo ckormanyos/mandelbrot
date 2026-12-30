@@ -120,12 +120,19 @@ ls -la ./test_deep_point_finder.exe
 res_makefinder=$?
 echo
 
-result_total=$((res_makelibs+res_maketest+res_makefinder))
+echo 'compile and link test/test_mandelbrot_function.cpp to test_mandelbrot_function.exe'
+${MY_GCC} -x c++ -march=native -mtune=native -O3 -Wall -Wextra -std=${MY_STD} ${MY_DEF} -I. -Ipng/zlib/zlib-1.3.1.1-2024 -Ipng/libpng/libpng-1.6.44.git-2024 -Ijpeg/jpeg-6b-2022 ${MY_INC} -pthread test/test_mandelbrot_function.cpp -o test_mandelbrot_function.exe
+ls -la ./test_mandelbrot_function.exe
+res_makefunction=$?
+echo
+
+result_total=$((res_makelibs+res_maketest+res_makefinder+res_makefunction))
 
 
 echo "res_makelibs : "  "${res_makelibs}"
 echo "res_maketest : "  "${res_maketest}"
 echo "res_makefinder : "  "${res_makefinder}"
+echo "res_makefunction : "  "${res_makefunction}"
 echo "result_total : "  "${result_total}"
 echo
 
