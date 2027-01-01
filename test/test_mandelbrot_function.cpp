@@ -10,6 +10,7 @@
 // exp(z) + c against facts that hold on the real axis and by symmetry.
 
 #include <mandelbrot/mandelbrot_function_exp.h>
+#include <mandelbrot/mandelbrot_function_mittag_leffler.h>
 #include <mandelbrot/mandelbrot_generator_function.h>
 #include <mandelbrot/mandelbrot_generator_trivial.h>
 
@@ -19,6 +20,7 @@
 #include <cstdint>
 #include <iostream>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -179,6 +181,120 @@ auto exp_is_mirrored() -> bool
   return true;
 }
 
+// E_(1/2)(x) is exp(x^2) erfc(-x), which the standard library can evaluate.
+auto mittag_leffler_half_matches_erfc() -> bool
+{
+  const ::ckormanyos::mandelbrot::mandelbrot_function_mittag_leffler_step step(0.5);
+
+  for(int i = 0; i <= 160; ++i)
+  {
+    const double x { -5.0 + (0.05 * i) };
+
+    const double control { std::exp(x * x) * std::erfc(-x) };
+
+    const std::complex<double> value { step.evaluate(x) };
+
+    if(std::abs(value - control) > (1.0E-9 * control)) { return false; }
+  }
+
+  return true;
+}
+
+// Values of E_0.8(z) computed with ball arithmetic (FLINT) from the power
+// series. The points are chosen so that all the formulas are used.
+auto mittag_leffler_matches_references() -> bool
+{
+  const ::ckormanyos::mandelbrot::mandelbrot_function_mittag_leffler_step step(0.8);
+
+  const std::vector<std::pair<std::complex<double>, std::complex<double>>> table
+  {
+    { {   1.5,  1.0 }, {  0.92471206050062902047,      5.8302094434361552532      } },
+    { {  -3.0,  2.0 }, {  0.060046335862149900624,     0.062990150252475732096    } },
+    { {  -8.0,  4.0 }, {  0.023897589608045608597,     0.014180425857398790324    } },
+    { {   2.5, -1.2 }, { -8.4194514160714798174,     -24.583089090202336520       } },
+    { {  25.0,  3.0 }, { -1.0656868807620032674E+24,   1.7980244567073014772E+24  } },
+    { { -40.0, -5.0 }, {  0.0055286756968814213928,   -0.00071337834520225948280  } }
+  };
+
+  for(const auto& entry : table)
+  {
+    if(std::abs(step.evaluate(entry.first) - entry.second) > (1.0E-9 * std::abs(entry.second))) { return false; }
+  }
+
+  return true;
+}
+
+// As for exp: E_alpha is positive and increasing on the real axis and
+// E_alpha(0) = 1, so the orbit of 0 stays bounded if c <= -1 and escapes if
+// c > -1.
+auto mittag_leffler_on_real_axis(const double x_lo, const double x_hi, const bool expect_escape) -> bool
+{
+  using namespace ::ckormanyos::mandelbrot; // NOLINT(google-build-using-namespace)
+
+  using small_config_type = mandelbrot_config<double, double, static_cast<std::uint_fast32_t>(UINT32_C(64))>;
+
+  const small_config_type config(x_lo, x_hi, -0.5 * (x_hi - x_lo), 0.5 * (x_hi - x_lo), max_iterations);
+
+  mandelbrot_generator_function<double, double, mandelbrot_function_mittag_leffler_step, mandelbrot_function_mittag_leffler_escaped>
+    function(config, mandelbrot_function_mittag_leffler_step(0.5), mandelbrot_function_mittag_leffler_escaped(0.5));
+
+  std::vector<double> x_coord(config.integral_width());
+  std::vector<double> y_coord(config.integral_height());
+
+  const silent_text_output text_output { };
+
+  function.generate_mandelbrot_image_engine(x_coord, y_coord, text_output);
+
+  const auto& matrix = function.get_mandelbrot_iteration_matrix();
+
+  auto row_of_axis = static_cast<std::size_t>(UINT8_C(0));
+
+  for(auto j_row = static_cast<std::size_t>(UINT8_C(1)); j_row < y_coord.size(); ++j_row)
+  {
+    if(std::fabs(y_coord[j_row]) < std::fabs(y_coord[row_of_axis])) { row_of_axis = j_row; }
+  }
+
+  if(std::fabs(y_coord[row_of_axis]) > 1.0E-12) { return false; }
+
+  for(auto i_col = static_cast<std::size_t>(UINT8_C(0)); i_col < x_coord.size(); ++i_col)
+  {
+    const bool escaped { static_cast<std::uint_fast32_t>(matrix[i_col][row_of_axis]) < max_iterations };
+
+    if(escaped != expect_escape) { return false; }
+  }
+
+  return true;
+}
+
+// E_alpha commutes with complex conjugation, so the orbits of c and of its
+// conjugate escape at the same step.
+auto mittag_leffler_is_mirrored() -> bool
+{
+  using namespace ::ckormanyos::mandelbrot; // NOLINT(google-build-using-namespace)
+
+  const mandelbrot_function_mittag_leffler_step    step(0.8);
+  const mandelbrot_function_mittag_leffler_escaped escaped(0.8);
+
+  for(int i = 0; i <= 100; ++i)
+  {
+    const std::complex<double> c { -3.0 + (0.04 * i), 0.03 * i };
+
+    std::complex<double> z_up   { };
+    std::complex<double> z_down { };
+
+    for(int n = 0; n < 40; ++n)
+    {
+      if(escaped(z_up) || escaped(z_down)) { break; }
+
+      if(step(z_up, c) != step(z_down, std::conj(c))) { return false; }
+    }
+
+    if(escaped(z_up) != escaped(z_down)) { return false; }
+  }
+
+  return true;
+}
+
 } // namespace
 
 auto main() -> int // NOLINT(bugprone-exception-escape)
@@ -192,6 +308,11 @@ auto main() -> int // NOLINT(bugprone-exception-escape)
   const bool result_bounded  { exp_on_real_axis(-3.0, -1.01, false) };
   const bool result_escaped  { exp_on_real_axis(-0.9, 1.0, true) };
   const bool result_mirrored { exp_is_mirrored() };
+  const bool result_ml_erfc  { mittag_leffler_half_matches_erfc() };
+  const bool result_ml_table { mittag_leffler_matches_references() };
+  const bool result_ml_low   { mittag_leffler_on_real_axis(-3.0, -1.01, false) };
+  const bool result_ml_high  { mittag_leffler_on_real_axis(-0.9, 1.0, true) };
+  const bool result_ml_conj  { mittag_leffler_is_mirrored() };
 
   std::cout << "result_full    : " << std::boolalpha << result_full     << std::endl;
   std::cout << "result_seahorse: " << std::boolalpha << result_seahorse << std::endl;
@@ -199,11 +320,17 @@ auto main() -> int // NOLINT(bugprone-exception-escape)
   std::cout << "result_bounded : " << std::boolalpha << result_bounded  << std::endl;
   std::cout << "result_escaped : " << std::boolalpha << result_escaped  << std::endl;
   std::cout << "result_mirrored: " << std::boolalpha << result_mirrored << std::endl;
+  std::cout << "result_ml_erfc : " << std::boolalpha << result_ml_erfc  << std::endl;
+  std::cout << "result_ml_table: " << std::boolalpha << result_ml_table << std::endl;
+  std::cout << "result_ml_low  : " << std::boolalpha << result_ml_low   << std::endl;
+  std::cout << "result_ml_high : " << std::boolalpha << result_ml_high  << std::endl;
+  std::cout << "result_ml_conj : " << std::boolalpha << result_ml_conj  << std::endl;
 
   const bool result_all
   {
        result_full && result_seahorse && result_failed
     && result_bounded && result_escaped && result_mirrored
+    && result_ml_erfc && result_ml_table && result_ml_low && result_ml_high && result_ml_conj
   };
 
   return (result_all ? 0 : 1);
